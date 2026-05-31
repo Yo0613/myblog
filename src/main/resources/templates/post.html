@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${post.title} + ' - 我的博客'">文章 - 我的博客</title>
+    <link rel="stylesheet" th:href="@{/css/blog.css}">
+</head>
+<body>
+    <div class="bg-decoration">
+        <div class="circle c1"></div>
+        <div class="circle c2"></div>
+        <div class="circle c3"></div>
+    </div>
+
+    <header class="glass">
+        <h1><a href="/">我的博客</a></h1>
+        <p>记录生活与思考</p>
+        <nav>
+            <a href="/">首页</a>
+            <a href="/about">关于</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <a href="/" class="back-link">&larr; 返回首页</a>
+        <article class="post-detail glass">
+            <h2 th:text="${post.title}">标题</h2>
+            <div class="meta" th:text="${#temporals.format(post.date, 'yyyy-MM-dd')}">日期</div>
+            <div class="body" th:utext="${post.body}">正文</div>
+            <div class="divider"></div>
+            <a href="/" class="back-link-bottom">&larr; 返回首页</a>
+        </article>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 我的博客</p>
+    </footer>
+</body>
+</html>

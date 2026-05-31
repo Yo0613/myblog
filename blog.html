@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的博客</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+            color: #333;
+            background: #f5f5f5;
+            line-height: 1.8;
+        }
+        .container { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+
+        /* header */
+        header {
+            background: #fff;
+            border-bottom: 1px solid #eee;
+            padding: 40px 0 30px;
+            text-align: center;
+        }
+        header h1 { font-size: 28px; font-weight: 700; }
+        header h1 a { color: #333; text-decoration: none; }
+        header p { color: #888; font-size: 14px; margin-top: 6px; }
+        nav { margin-top: 16px; }
+        nav a {
+            color: #666;
+            text-decoration: none;
+            margin: 0 12px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        nav a:hover { color: #007acc; }
+        nav a.active { color: #007acc; font-weight: 600; }
+
+        /* main */
+        main { padding: 40px 0; }
+
+        /* posts list */
+        .post-item {
+            background: #fff;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            transition: box-shadow .2s;
+        }
+        .post-item:hover { box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+        .post-item h2 { font-size: 20px; color: #333; }
+        .post-item .meta {
+            font-size: 13px;
+            color: #aaa;
+            margin-top: 6px;
+        }
+        .post-item .summary {
+            font-size: 14px;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        /* post detail */
+        .post-detail { display: none; }
+        .post-detail .back {
+            display: inline-block;
+            color: #007acc;
+            cursor: pointer;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .post-detail .back:hover { text-decoration: underline; }
+        .post-detail .content {
+            background: #fff;
+            border-radius: 8px;
+            padding: 32px;
+        }
+        .post-detail .content h2 { font-size: 24px; margin-bottom: 8px; }
+        .post-detail .content .meta { font-size: 13px; color: #aaa; margin-bottom: 20px; }
+        .post-detail .content p { margin-bottom: 16px; }
+
+        /* about */
+        .page { display: none; }
+        .page.active { display: block; }
+        .about-card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 32px;
+            text-align: center;
+        }
+        .about-card .avatar {
+            width: 96px; height: 96px;
+            border-radius: 50%;
+            background: #007acc;
+            color: #fff;
+            font-size: 40px;
+            line-height: 96px;
+            margin: 0 auto 16px;
+        }
+        .about-card h2 { font-size: 20px; margin-bottom: 4px; }
+        .about-card .bio { color: #888; font-size: 14px; margin-top: 12px; }
+
+        footer {
+            text-align: center;
+            color: #ccc;
+            font-size: 13px;
+            padding: 20px 0 40px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><a href="#" onclick="showHome()">我的博客</a></h1>
+        <p>记录生活与思考</p>
+        <nav>
+            <a href="#" class="active" onclick="showHome()">首页</a>
+            <a href="#" onclick="showAbout()">关于</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- 首页：文章列表 -->
+        <div id="page-home" class="page active">
+            <div id="post-list"></div>
+        </div>
+
+        <!-- 关于 -->
+        <div id="page-about" class="page">
+            <div class="about-card">
+                <div class="avatar">M</div>
+                <h2>作者</h2>
+                <p class="bio">一个热爱技术与写作的人。<br>用文字记录成长路上的思考与收获。</p>
+            </div>
+        </div>
+
+        <!-- 文章详情 -->
+        <div id="page-detail" class="page">
+            <div class="post-detail">
+                <span class="back" onclick="showHome()">&larr; 返回首页</span>
+                <div class="content" id="detail-content"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>&copy; 2026 我的博客</footer>
+
+    <script>
+        const posts = [
+            {
+                id: 1,
+                title: "我的第一篇博客",
+                date: "2026-05-31",
+                summary: "这是博客的第一篇文章，聊聊我为什么会开始写博客。",
+                body: "<p>终于开始了！</p><p>一直以来都想搭建一个属于自己的小博客，记录学习和生活中的所思所感。今天终于迈出了第一步。</p><p>这里会分享技术心得、读书笔记，以及一些日常思考。希望自己能坚持下去。</p>"
+            },
+            {
+                id: 2,
+                title: "生活的意义",
+                date: "2026-05-30",
+                summary: "一些关于生活意义的随想。",
+                body: "<p>生活的意义是什么？这个问题可能每个人都有不同的答案。</p><p>对我来说，生活是一场体验。不是到达某个终点，而是认真度过每一天，感受快乐也接纳痛苦，不断成为更好的自己。</p><p>共勉。</p>"
+            },
+            {
+                id: 3,
+                title: "简单之美",
+                date: "2026-05-28",
+                summary: "为什么简单往往是最好的选择。",
+                body: "<p>越来越觉得，简单是一种很难得的美。</p><p>无论是写代码、做设计还是日常生活，把复杂的事情变简单，往往比把简单的事情变复杂要困难得多。</p><p>少即是多。保持简洁，保持清晰。</p>"
+            }
+        ];
+
+        function renderPosts() {
+            const list = document.getElementById("post-list");
+            list.innerHTML = posts.map(p => `
+                <div class="post-item" onclick="showDetail(${p.id})">
+                    <h2>${p.title}</h2>
+                    <div class="meta">${p.date}</div>
+                    <div class="summary">${p.summary}</div>
+                </div>
+            `).join("");
+        }
+
+        function showHome() {
+            setActive("page-home");
+            setNav(document.querySelector('nav a'));
+        }
+
+        function showAbout() {
+            setActive("page-about");
+            setNav(document.querySelectorAll('nav a')[1]);
+        }
+
+        function showDetail(id) {
+            const post = posts.find(p => p.id === id);
+            if (!post) return;
+            document.getElementById("detail-content").innerHTML =
+                `<h2>${post.title}</h2><div class="meta">${post.date}</div>${post.body}`;
+            setActive("page-detail");
+        }
+
+        function setActive(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        function setNav(el) {
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+            if (el) el.classList.add('active');
+        }
+
+        renderPosts();
+    </script>
+</body>
+</html>
